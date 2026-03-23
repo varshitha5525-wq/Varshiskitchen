@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varshii's Global Kitchen</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔥 Navbar -->
+<nav class="navbar">
+    <h2>🌍 Varshi's Kitchen</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- 🌟 Hero -->
+<section class="hero">
+    <div class="overlay">
+        <h1>Explore World Cuisines 🌍</h1>
+        <p>Discover trending recipes from around the world</p>
+        <button onclick="scrollToRecipes()">Explore Now</button>
+    </div>
+</section><div id="loader" class="loader"></div>
+
+<section id="recipes" class="recipes">
+    <h2>🍴 Trending Recipes</h2>
+
+    <!-- 🔍 Filter Dropdown -->
+    <select id="filter" onchange="filterRecipes()" class="filter">
+        <option value="all">All Cuisines</option>
+        <option value="Indian">Indian</option>
+        <option value="Italian">Italian</option>
+        <option value="Korean">Korean</option>
+    </select>
+
+    <div id="recipeContainer" class="grid"></div>
+</section>
+    <h2>🍴 Trending Recipes</h2>
+    <div id="recipeContainer" class="grid"></div>
+</section>
+
+<!-- 💌 Contact -->
+<section id="contact" class="contact">
+    <h2>Contact Me</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="message" placeholder="Your Message"></textarea>
+
+    <button onclick="sendMessage()">Send Message</button>
+</section>
+
+<script src="script.js"></script>
+
+<script>
+function scrollToRecipes() {
+    document.getElementById("recipes").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html><div id="loader" class="loader"></div><button onclick="loadRecipes()">Load More</button><a href="wishlist.html">❤️ Wishlist</a>
+<a href="login.html">Login</a>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+</head>
+
+<body>
+
+<h1>Messages</h1>
+<div id="messages"></div>
+
+<script>
+fetch('/api/messages')
+.then(res => res.json())
+.then(data => {
+  const div = document.getElementById('messages');
+
+  data.forEach(m => {
+    div.innerHTML += `
+      <p><b>${m.name}</b> (${m.email})<br>${m.message}</p>
+      <hr>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>

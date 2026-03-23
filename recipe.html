@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe Details</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px;
+}
+
+.recipe-img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.meta {
+    color: gray;
+    margin-bottom: 20px;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.steps {
+    line-height: 1.6;
+}
+
+.back-btn {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border: none;
+    background: #ff7f50;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+<div id="recipeDetails"></div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+// Fetch from DummyJSON
+fetch(`https://dummyjson.com/recipes/${id}`)
+.then(res => res.json())
+.then(recipe => {
+
+    document.getElementById("recipeDetails").innerHTML = `
+        <img src="${recipe.image}" class="recipe-img">
+
+        <h1 class="title">${recipe.name}</h1>
+
+        <p class="meta">
+            🍽 Cuisine: ${recipe.cuisine || "Global"} |
+            ⏱ Time: ${recipe.cookTimeMinutes || "N/A"} mins |
+            ⭐ Rating: ${recipe.rating}
+        </p>
+
+        <div class="section">
+            <h2>🧂 Ingredients</h2>
+            <ul>
+                ${recipe.ingredients.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>👩‍🍳 Instructions</h2>
+            <p class="steps">
+                ${recipe.instructions.join("<br><br>")}
+            </p>
+        </div>
+    `;
+});
+
+function goBack() {
+    window.history.back();
+}
+</script>
+
+</body>
+</html>
